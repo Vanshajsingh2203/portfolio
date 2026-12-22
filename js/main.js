@@ -373,18 +373,12 @@
   }
 
   /* ---------- Boot ---------- */
+  // Each step is isolated so one failure can never block the whole page.
   document.body.classList.add("loading");
-  navTheme();
-  render();
-  typing();
-  particles();
-  filters();
-  scrollFx();
-  pointerFx();
-  contact();
-  github();
+  setTimeout(() => { const l = $("#loader"); l && l.classList.add("done"); document.body.classList.remove("loading"); }, 3500); // safety
+  const safe = (fn) => { try { fn(); } catch (e) { console.error(e); } };
+  [navTheme, render, typing, particles, filters, scrollFx, pointerFx, contact, github].forEach(safe);
   const done = () => { $("#loader").classList.add("done"); document.body.classList.remove("loading"); };
   if (document.readyState === "complete") setTimeout(done, 300);
   else window.addEventListener("load", () => setTimeout(done, 300));
-  setTimeout(done, 3500); // safety
 })();

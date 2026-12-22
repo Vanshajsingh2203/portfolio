@@ -88,6 +88,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: opacity 0.6s, visibility 0.6s;
 }
 .loader.done { opacity: 0; visibility: hidden; }
+.loader { animation: loaderOut 0.6s 4s forwards; }
+@keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+body.loading { animation: unlock 0s 4s forwards; }
+@keyframes unlock { to { overflow: auto; } }
 .loader-logo {
   font-family: var(--font-head); font-size: 3rem; font-weight: 700;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
