@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1797940087" />
+  <link rel="stylesheet" href="css/style.css?v=1797940561" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -40,6 +40,7 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#journey">Journey</a></li>
+        <li><a href="#resume">Résumé</a></li>
         <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
       </ul>
     </nav>
@@ -68,15 +69,47 @@
         </div>
         <div class="hero-social reveal" id="heroSocial"></div>
       </div>
-      <div class="hero-badge reveal" aria-hidden="true">
-        <div class="code-card">
-          <div class="code-top"><i></i><i></i><i></i><span>pipeline.py</span></div>
-<pre><code><span class="k">from</span> vanshaj <span class="k">import</span> curiosity
-
-df = spark.read.<span class="f">parquet</span>(<span class="s">"raw/"</span>)
-clean = df.<span class="f">dropna</span>().<span class="f">dedupe</span>()
-insights = model.<span class="f">predict</span>(clean)
-dashboard.<span class="f">publish</span>(insights)  <span class="c"># 🚀</span></code></pre>
+      <div class="hero-badge reveal" aria-label="Animated data pipeline: sources, ingest, transform, store, serve">
+        <div class="pipe-card" id="pipeline">
+          <div class="pipe-head">
+            <span class="pipe-title"><i class="pipe-led"></i>pipeline · sales_analytics</span>
+            <span class="pipe-status">RUNNING</span>
+          </div>
+          <ol class="pipe-flow">
+            <li class="pipe-node" data-step="0">
+              <span class="pn-icon">🗂️</span>
+              <span class="pn-text"><b>Sources</b><small>CSV · JSON · APIs</small></span>
+              <span class="pn-metric"><em data-metric="files">0</em> files</span>
+            </li>
+            <li class="pipe-link"><span></span><span></span><span></span></li>
+            <li class="pipe-node" data-step="1">
+              <span class="pn-icon">⚡</span>
+              <span class="pn-text"><b>Ingest</b><small>Azure Data Factory</small></span>
+              <span class="pn-metric"><em data-metric="rate">0</em> rows/s</span>
+            </li>
+            <li class="pipe-link"><span></span><span></span><span></span></li>
+            <li class="pipe-node" data-step="2">
+              <span class="pn-icon">🔥</span>
+              <span class="pn-text"><b>Transform</b><small>PySpark · Databricks</small></span>
+              <span class="pn-medal"><i class="bronze">B</i><i class="silver">S</i><i class="gold">G</i></span>
+            </li>
+            <li class="pipe-link"><span></span><span></span><span></span></li>
+            <li class="pipe-node" data-step="3">
+              <span class="pn-icon">🏛️</span>
+              <span class="pn-text"><b>Store</b><small>ADLS Gen2 · Parquet · Synapse</small></span>
+              <span class="pn-metric"><em data-metric="gb">0.0</em> GB</span>
+            </li>
+            <li class="pipe-link"><span></span><span></span><span></span></li>
+            <li class="pipe-node" data-step="4">
+              <span class="pn-icon">📊</span>
+              <span class="pn-text"><b>Serve</b><small>Power BI dashboard</small></span>
+              <span class="pn-bars"><i></i><i></i><i></i><i></i><i></i></span>
+            </li>
+          </ol>
+          <div class="pipe-foot">
+            <span>records processed</span>
+            <b data-metric="records">0</b>
+          </div>
         </div>
       </div>
       <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
@@ -142,10 +175,48 @@ dashboard.<span class="f">publish</span>(insights)  <span class="c"># 🚀</span
       <div class="timeline" id="timeline"><div class="timeline-line"><span id="timelineFill"></span></div></div>
     </section>
 
+    <!-- Resume -->
+    <section class="section" id="resume">
+      <div class="section-head reveal">
+        <span class="eyebrow">05 · Résumé</span>
+        <h2>My <span class="grad">résumé</span></h2>
+        <p class="section-sub">Experience, projects, skills and education on one page.</p>
+      </div>
+      <div class="resume-grid">
+        <a class="resume-paper reveal tilt" id="resumePaper" target="_blank" rel="noopener" aria-label="Open résumé (PDF)">
+          <img id="resumePreview" alt="Preview of Vanshaj Singh Bhadauria's résumé" loading="lazy" width="935" height="1210" />
+          <span class="resume-hover">Open full résumé ↗</span>
+        </a>
+        <div class="resume-side reveal">
+          <div class="glass resume-card">
+            <div class="resume-file">
+              <span class="file-icon">PDF</span>
+              <span><b>Vanshaj_Singh_Resume.pdf</b><small id="resumeMeta">1 page</small></span>
+            </div>
+            <ul class="resume-highlights">
+              <li><span>💼</span><div><b>IT Intern, Minda Corporation</b><small>Jun – Jul 2025 · Flask, MySQL, RBAC</small></div></li>
+              <li><span>🏗️</span><div><b>End-to-End Azure Data Pipeline</b><small>Medallion architecture · ADF · Synapse</small></div></li>
+              <li><span>📊</span><div><b>Power BI Data Jobs Dashboard</b><small>10,000+ job postings analysed</small></div></li>
+              <li><span>🎓</span><div><b>B.Tech CSE, JUET Guna</b><small>Aug 2022 – May 2026</small></div></li>
+            </ul>
+            <div class="resume-actions">
+              <a class="btn btn-primary magnetic" id="resumeDownload" download>Download PDF ↓</a>
+              <a class="btn btn-ghost magnetic" id="resumeView" target="_blank" rel="noopener">View online ↗</a>
+            </div>
+          </div>
+          <a class="glass linkedin-card" id="linkedinCard" target="_blank" rel="noopener">
+            <span class="li-logo" id="liLogo"></span>
+            <span><b>Connect on LinkedIn</b><small>vanshaj-singh-ba0259225</small></span>
+            <span class="li-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section class="section" id="contact">
       <div class="section-head reveal">
-        <span class="eyebrow">05 · Contact</span>
+        <span class="eyebrow">06 · Contact</span>
         <h2>Let's build something <span class="grad">together</span></h2>
         <p class="section-sub">Open to roles in Data Engineering, Data Analytics and Data Science. My inbox is always open.</p>
       </div>
@@ -191,7 +262,7 @@ dashboard.<span class="f">publish</span>(insights)  <span class="c"># 🚀</span
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1797940087"></script>
-  <script src="js/main.js?v=1797940087"></script>
+  <script src="js/data.js?v=1797940561"></script>
+  <script src="js/main.js?v=1797940561"></script>
 </body>
 </html>

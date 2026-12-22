@@ -16,10 +16,12 @@ window.PORTFOLIO = {
   // ---- Contact ----
   // Public email shown on the site (leave "" to hide it).
   email: "",
-  linkedin: "", // e.g. "https://www.linkedin.com/in/your-handle"
+  linkedin: "https://www.linkedin.com/in/vanshaj-singh-ba0259225/",
   // Free form backend: create a form at https://formspree.io and paste its ID (e.g. "xyzabcd").
   formspreeId: "",
-  resume: "", // e.g. "assets/resume.pdf" once you add the file
+  resume: "assets/Vanshaj_Singh_Resume.pdf",
+  resumePreview: "assets/resume-preview.png",
+  resumeUpdated: "Oct 2026",
 
   about: [
     "I'm a <b>B.Tech Computer Science & Engineering</b> graduate (2026) from <b>Jaypee University of Engineering and Technology</b>, with a deep interest in everything data: how it moves, how it's cleaned, and what it can reveal.",

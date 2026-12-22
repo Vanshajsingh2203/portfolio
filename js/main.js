@@ -38,7 +38,26 @@
     $("#avatar").src = D.avatar;
 
     const resumeBtn = $("#resumeBtn");
-    if (D.resume) resumeBtn.href = D.resume; else resumeBtn.remove();
+    if (D.resume) {
+      resumeBtn.href = D.resume;
+      $("#resumePaper").href = D.resume;
+      $("#resumeView").href = D.resume;
+      const dl = $("#resumeDownload");
+      dl.href = D.resume;
+      dl.setAttribute("download", D.resume.split("/").pop());
+      if (D.resumePreview) $("#resumePreview").src = D.resumePreview;
+      $("#resumeMeta").textContent = "1 page · PDF" + (D.resumeUpdated ? " · Updated " + D.resumeUpdated : "");
+    } else {
+      resumeBtn.remove();
+      $("#resume")?.remove();
+      $$('.nav-links a[href="#resume"]').forEach((a) => a.parentElement.remove());
+    }
+    const liCard = $("#linkedinCard");
+    if (D.linkedin) {
+      liCard.href = D.linkedin;
+      $("#liLogo").innerHTML = ICONS.linkedin;
+      $("small", liCard).textContent = D.linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com\/in\//, "").replace(/\/$/, "");
+    } else liCard?.remove();
 
     const words = ["Data Engineering", "Analytics", "Machine Learning", "Python", "SQL", "Power BI", "PySpark", "Azure", "Deep Learning", "FastAPI", "LLMs & RAG"];
     const row = words.map((w) => `<span>${w}<b>✦</b></span>`).join("");
@@ -156,6 +175,42 @@
       const was = running; running = e.isIntersecting;
       if (running && !was && !reduceMotion) { cancelAnimationFrame(raf); draw(); }
     }).observe(c);
+  }
+
+  /* ---------- Hero data pipeline animation ---------- */
+  function pipeline() {
+    const root = $("#pipeline");
+    if (!root) return;
+    const nodes = $$(".pipe-node", root);
+    const medals = $$(".pn-medal i", root);
+    const bars = $$(".pn-bars i", root);
+    const m = Object.fromEntries($$("[data-metric]", root).map((el) => [el.dataset.metric, el]));
+    let files = 0, gb = 0, records = 0, step = 0;
+    const fmt = (n) => n.toLocaleString("en-IN");
+    const shuffleBars = () => bars.forEach((b) => (b.style.height = 25 + Math.random() * 75 + "%"));
+
+    const tick = () => {
+      nodes.forEach((n, i) => n.classList.toggle("active", i === step));
+      if (step === 0) { files += 1 + Math.floor(Math.random() * 3); m.files.textContent = files; }
+      if (step === 1) m.rate.textContent = fmt(8000 + Math.floor(Math.random() * 6000));
+      if (step === 2) medals.forEach((el, i) => setTimeout(() => el.classList.add("on"), i * 220));
+      else medals.forEach((el) => el.classList.remove("on"));
+      if (step === 3) { gb += 0.1 + Math.random() * 0.3; m.gb.textContent = gb.toFixed(1); }
+      if (step === 4) { shuffleBars(); records += 40000 + Math.floor(Math.random() * 25000); m.records.textContent = fmt(records); }
+      step = (step + 1) % nodes.length;
+    };
+
+    if (reduceMotion) {
+      m.files.textContent = "24"; m.rate.textContent = fmt(12480); m.gb.textContent = "3.6"; m.records.textContent = fmt(1284330);
+      medals.forEach((el) => el.classList.add("on")); shuffleBars();
+      return;
+    }
+    shuffleBars();
+    let timer = null;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !timer) { tick(); timer = setInterval(tick, 850); }
+      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; }
+    }).observe(root);
   }
 
   /* ---------- Scroll stuff ---------- */
@@ -377,7 +432,7 @@
   document.body.classList.add("loading");
   setTimeout(() => { const l = $("#loader"); l && l.classList.add("done"); document.body.classList.remove("loading"); }, 3500); // safety
   const safe = (fn) => { try { fn(); } catch (e) { console.error(e); } };
-  [navTheme, render, typing, particles, filters, scrollFx, pointerFx, contact, github].forEach(safe);
+  [navTheme, render, typing, particles, pipeline, filters, scrollFx, pointerFx, contact, github].forEach(safe);
   const done = () => { $("#loader").classList.add("done"); document.body.classList.remove("loading"); };
   if (document.readyState === "complete") setTimeout(done, 300);
   else window.addEventListener("load", () => setTimeout(done, 300));
