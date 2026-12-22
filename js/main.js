@@ -36,7 +36,6 @@
     $("#footerSocial").innerHTML = socials();
     $("#year").textContent = new Date().getFullYear();
     $("#avatar").src = D.avatar;
-    $("#ghProfileBtn").href = ghUrl;
 
     const resumeBtn = $("#resumeBtn");
     if (D.resume) resumeBtn.href = D.resume; else resumeBtn.remove();
@@ -91,8 +90,6 @@
     info.push(`<div class="contact-item"><span class="ci-icon">${ICONS.cap}</span><span><small>Education</small><b>B.Tech CSE · JUET · 2026</b></span></div>`);
     info.push(`<div class="contact-item"><span class="ci-icon">${ICONS.pin}</span><span><small>Location</small><b>${esc(D.location)}</b></span></div>`);
     $("#contactInfo").innerHTML = info.join("");
-
-    $("#ghGraph").src = `https://ghchart.rshah.org/8b5cf6/${D.github}`;
   }
 
   /* ---------- Typing effect ---------- */
@@ -293,8 +290,6 @@
         sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: repos }));
       }
     } catch (err) {
-      $("#repoList").innerHTML = `<p class="muted">Couldn't reach GitHub right now. <a href="${ghUrl}?tab=repositories" target="_blank" rel="noopener" style="color:var(--cyan)">See all repositories ↗</a></p>`;
-      $("#langLegend").innerHTML = `<li class="muted">Unavailable right now</li>`;
       return;
     }
 
@@ -316,30 +311,6 @@
       }
     });
 
-    // All repos list
-    const hidden = new Set(D.hiddenRepos.map((s) => s.toLowerCase()));
-    const list = repos.filter((r) => !hidden.has(r.name.toLowerCase()) && !r.fork);
-    $("#repoList").innerHTML = list.map((r) => `
-      <a class="repo" href="${esc(r.url)}" target="_blank" rel="noopener">
-        <b>${esc(r.name)}</b>
-        <small>
-          ${r.language ? `<span><i class="lang-dot" style="background:${LANG_COLORS[r.language] || LANG_COLORS.Other}"></i>${esc(r.language)}</span>` : ""}
-          ${r.stars ? `<span>${ICONS.star} ${r.stars}</span>` : ""}
-          <span>Updated ${new Date(r.updated).toLocaleDateString(undefined, { month: "short", year: "numeric" })}</span>
-        </small>
-      </a>`).join("");
-
-    // Language breakdown
-    const counts = {};
-    repos.forEach((r) => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
-    const total = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
-    const langs = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    const bar = $("#langBar");
-    bar.innerHTML = langs.map(([l]) => `<span style="background:${LANG_COLORS[l] || LANG_COLORS.Other}" data-w="${0}"></span>`).join("");
-    $("#langLegend").innerHTML = langs.map(([l, n]) => `<li><i class="lang-dot" style="background:${LANG_COLORS[l] || LANG_COLORS.Other}"></i>${esc(l)}<em>${Math.round((n / total) * 100)}%</em></li>`).join("");
-    const spans = $$("span", bar);
-    const grow = () => spans.forEach((s, i) => (s.style.width = (langs[i][1] / total) * 100 + "%"));
-    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { grow(); o.disconnect(); } }).observe(bar);
   }
 
   /* ---------- Contact form ---------- */
