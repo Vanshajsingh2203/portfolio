@@ -6,7 +6,7 @@ window.PORTFOLIO = {
   name: "Vanshaj Singh Bhadauria",
   shortName: "Vanshaj",
   initials: "VSB",
-  roles: ["Data Engineer", "Data Analyst", "Data Scientist", "ML Enthusiast", "Problem Solver"],
+  roles: ["Data Engineering", "Data Analytics", "Data Science", "Machine Learning"],
   tagline:
     "I turn raw, messy data into pipelines, dashboards and models that answer real questions.",
   location: "India",

@@ -423,6 +423,7 @@ a.contact-item:hover { border-color: var(--violet); transform: translateX(6px); 
   .section { padding: 80px 20px; }
   .chip-1 { left: -6px; } .chip-2 { right: -6px; }
   .hero-cta .btn { flex: 1 1 auto; }
+  .typed::before { content: "\A"; white-space: pre; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
