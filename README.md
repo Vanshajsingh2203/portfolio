@@ -26,3 +26,11 @@ npx serve .
 npx vercel --prod
 ```
 Or connect this GitHub repo in the Vercel dashboard so every `git push` redeploys automatically.
+
+## Signature features (js/features.js)
+- **Query me:** an in-browser SQL console over the portfolio data (`projects`, `skills`, `experience`, `education`, `contact`). Supports SELECT / WHERE (=, !=, <, >, LIKE, IN, AND, OR, NOT) / GROUP BY / ORDER BY / LIMIT / COUNT(*), SHOW TABLES, DESCRIBE. Ctrl+K jumps to it. Hidden command: `HIRE vanshaj;`
+- **Skill galaxy:** draggable 3D sphere of every skill in `skills`; clicking a skill runs a query for it.
+- **Decoding headings:** section titles resolve from random glyphs when scrolled into view.
+- **30-second view:** floating button that opens a one-screen recruiter summary with a 30-second timer.
+
+All of them respect "reduce motion" settings.

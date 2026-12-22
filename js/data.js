@@ -130,6 +130,15 @@ window.PORTFOLIO = {
   ],
 
   // Repos hidden from the "All repositories" list
+  // Used by the SQL console ("Query me" section) and the recruiter view
+  experience: [
+    { role: "IT Intern", company: "Minda Corporation", period: "Jun 2025 – Jul 2025", stack: "Python, Flask, MySQL, RBAC, REST APIs", highlight: "Full-stack app centralising application metadata and API logs; about 60% faster lookups" }
+  ],
+  education: [
+    { degree: "B.Tech, Computer Science & Engineering", institute: "Jaypee University of Engineering and Technology, Guna", period: "Aug 2022 – May 2026" }
+  ],
+  lookingFor: "Roles in Data Engineering, Data Analytics and Data Science",
+
   hiddenRepos: ["first", "demo", "localrepo", "gittutorials", "Private", "Application", "application_manager", "fastapi_tut", "networksecurity", "voice-music-app", "django_local_library"],
 
   timeline: [

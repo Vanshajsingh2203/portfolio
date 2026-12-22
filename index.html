@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=1797942684" />
+  <link rel="stylesheet" href="css/style.css?v=1797943750" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
@@ -40,6 +40,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#query">Query me</a></li>
         <li><a href="#journey">Journey</a></li>
         <li><a href="#resume">Résumé</a></li>
         <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
@@ -69,6 +70,7 @@
           <a href="#" class="btn btn-ghost magnetic" id="resumeBtn" target="_blank" rel="noopener">Résumé ↓</a>
         </div>
         <div class="hero-social reveal" id="heroSocial"></div>
+        <p class="hero-kbd reveal">Psst: press <kbd>Ctrl</kbd> + <kbd>K</kbd> to query my portfolio with SQL</p>
       </div>
       <div class="hero-badge reveal" aria-label="Animated data pipeline: sources, ingest, transform, store, serve">
         <div class="pipe-card" id="pipeline">
@@ -147,6 +149,13 @@
         <h2>My <span class="grad">toolkit</span></h2>
         <p class="section-sub">From ingestion to insight: the tools I use across the data lifecycle.</p>
       </div>
+      <div class="galaxy-wrap reveal">
+        <div class="skill-galaxy" id="galaxy" aria-hidden="true"></div>
+        <div class="galaxy-side">
+          <p class="galaxy-hint"><b>Skill galaxy.</b> Drag to spin it. Click any skill to see the projects that use it.</p>
+          <div class="galaxy-legend" id="galaxyLegend"></div>
+        </div>
+      </div>
       <div class="skills-grid" id="skillsGrid"></div>
     </section>
 
@@ -167,10 +176,37 @@
       <div class="projects-grid" id="projectsGrid"></div>
     </section>
 
+    <!-- Query me -->
+    <section class="section" id="query">
+      <div class="section-head reveal">
+        <span class="eyebrow">04 · Query me</span>
+        <h2>Don't scroll. <span class="grad">Query.</span></h2>
+        <p class="section-sub">This portfolio is also a tiny SQL database running in your browser. Pick a query, or write your own. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere to jump back here.</p>
+      </div>
+      <div class="sql-shell reveal">
+        <div class="sql-top">
+          <span class="sql-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="sql-title">vanshaj_db · SQL console</span>
+          <span class="sql-tables">tables: projects · skills · experience · education · contact</span>
+        </div>
+        <div class="sql-presets" id="sqlPresets"></div>
+        <form class="sql-form" id="sqlForm">
+          <span class="sql-prompt" aria-hidden="true">sql&gt;</span>
+          <div class="sql-editor">
+            <pre class="sql-hl" id="sqlHl" aria-hidden="true"></pre>
+            <textarea id="sqlInput" rows="2" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="SQL query"></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm sql-run" type="submit">Run ▶</button>
+        </form>
+        <div class="sql-hint">Enter to run · Shift + Enter for a new line · ↑ for history · type <code>HELP;</code> for what's supported</div>
+        <div class="sql-output" id="sqlOutput" aria-live="polite"></div>
+      </div>
+    </section>
+
     <!-- Journey -->
     <section class="section" id="journey">
       <div class="section-head reveal">
-        <span class="eyebrow">04 · Journey</span>
+        <span class="eyebrow">05 · Journey</span>
         <h2>Education & <span class="grad">growth</span></h2>
       </div>
       <div class="timeline" id="timeline"><div class="timeline-line"><span id="timelineFill"></span></div></div>
@@ -179,7 +215,7 @@
     <!-- Resume -->
     <section class="section" id="resume">
       <div class="section-head reveal">
-        <span class="eyebrow">05 · Résumé</span>
+        <span class="eyebrow">06 · Résumé</span>
         <h2>My <span class="grad">résumé</span></h2>
         <p class="section-sub">Experience, projects, skills and education on one page.</p>
       </div>
@@ -218,7 +254,7 @@
     <!-- Contact -->
     <section class="section" id="contact">
       <div class="section-head reveal">
-        <span class="eyebrow">06 · Contact</span>
+        <span class="eyebrow">07 · Contact</span>
         <h2>Let's build something <span class="grad">together</span></h2>
         <p class="section-sub">Open to roles in Data Engineering, Data Analytics and Data Science. My inbox is always open.</p>
       </div>
@@ -262,9 +298,30 @@
   </footer>
 
   <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+  <button class="rv-open" id="rvOpen" type="button"><span class="rv-bolt" aria-hidden="true">⚡</span><span class="rv-label">30-second view</span></button>
+  <div class="rv-backdrop" id="rv" hidden>
+    <div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+      <button class="rv-close" id="rvClose" type="button" aria-label="Close">✕</button>
+      <div class="rv-head">
+        <img src="assets/vanshaj.webp" alt="" width="84" height="84" />
+        <div>
+          <p class="rv-eyebrow">The 30-second version</p>
+          <h2 id="rvTitle">Vanshaj Singh Bhadauria</h2>
+          <p class="rv-sub">B.Tech CSE '26 · passionate about data engineering, analytics &amp; data science</p>
+        </div>
+        <div class="rv-timer" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="rv-track"/><circle cx="50" cy="50" r="45" class="rv-ring" id="rvRing"/></svg>
+          <span id="rvSecs">30</span>
+        </div>
+      </div>
+      <div id="rvBody"></div>
+      <div class="rv-actions" id="rvActions"></div>
+    </div>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=1797942684"></script>
-  <script src="js/main.js?v=1797942684"></script>
+  <script src="js/data.js?v=1797943750"></script>
+  <script src="js/main.js?v=1797943750"></script>
+  <script src="js/features.js?v=1797943750"></script>
 </body>
 </html>
