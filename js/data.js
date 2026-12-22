@@ -29,7 +29,7 @@ window.PORTFOLIO = {
 
   stats: [
     { value: 2026, suffix: "", label: "B.Tech CSE graduate" },
-    { value: 10, suffix: "+", label: "Data & ML projects", id: "stat-projects" },
+    { value: 9, suffix: "", label: "Featured projects", id: "stat-projects" },
     { value: 17, suffix: "", label: "Public repositories", id: "stat-repos" },
     { value: 6, suffix: "+", label: "Tech domains" }
   ],
@@ -94,14 +94,6 @@ window.PORTFOLIO = {
       tags: ["Keras", "ANN", "Scikit-learn", "Streamlit"]
     },
     {
-      title: "Network Security: Phishing Detection",
-      repo: "networksecurity",
-      category: "data",
-      emoji: "🛡️",
-      desc: "Modular, production-style ML pipeline for phishing-URL detection: data ingestion from MongoDB, validation, transformation, model training, logging and Docker packaging with CI workflows.",
-      tags: ["MLOps", "MongoDB", "Docker", "Python"]
-    },
-    {
       title: "Algerian Forest Fire Prediction",
       repo: "algerian_fire_forest",
       category: "ml",
@@ -125,32 +117,16 @@ window.PORTFOLIO = {
       desc: "Flask web app to track and manage applications, backed by SQL Server (pyodbc) with Excel export through openpyxl.",
       tags: ["Flask", "SQL Server", "Excel", "Python"]
     },
-    {
-      title: "Voice Music App",
-      repo: "voice-music-app",
-      category: "web",
-      emoji: "🎧",
-      desc: "Spotify-like music streaming app that you control with voice commands.",
-      tags: ["Python", "Speech Recognition"]
-    },
-    {
-      title: "Django Local Library",
-      repo: "django_local_library",
-      category: "web",
-      emoji: "🏛️",
-      desc: "Library catalogue web app built with Django: models, admin, generic views and authentication.",
-      tags: ["Django", "Python", "SQLite"]
-    }
   ],
 
   // Repos hidden from the "All repositories" list
-  hiddenRepos: ["first", "demo", "localrepo", "gittutorials", "Private", "Application", "application_manager", "fastapi_tut"],
+  hiddenRepos: ["first", "demo", "localrepo", "gittutorials", "Private", "Application", "application_manager", "fastapi_tut", "networksecurity", "voice-music-app", "django_local_library"],
 
   timeline: [
     { date: "2022", title: "Started B.Tech in Computer Science & Engineering", place: "Jaypee University of Engineering and Technology", text: "Built strong foundations in programming, data structures, DBMS, operating systems and networks." },
     { date: "Phase 1", title: "Into Data Science & Machine Learning", place: "Self-driven projects", text: "Learned Python's data stack and built ML models: forest-fire regression, churn prediction with ANNs and RNN-based sentiment analysis." },
     { date: "Phase 2", title: "Deep Learning & Analytics", place: "Projects", text: "DeepFake detection with PyTorch CNNs, and an interactive Power BI dashboard for the data jobs market." },
-    { date: "Phase 3", title: "Data Engineering on Azure & Backend", place: "Projects", text: "End-to-end e-commerce pipeline with Data Factory, Databricks and Synapse; MLOps-style phishing detection; REST APIs with FastAPI." },
+    { date: "Phase 3", title: "Data Engineering on Azure & Backend", place: "Projects", text: "End-to-end e-commerce pipeline with Data Factory, Databricks and Synapse; REST APIs with FastAPI." },
     { date: "2026", title: "Graduated: B.Tech CSE", place: "Jaypee University of Engineering and Technology", text: "Now building with LLMs & RAG and looking for roles in Data Engineering, Analytics and Data Science." }
   ]
 };
