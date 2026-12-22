@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vanshaj Singh Bhadauria · The Story So Far</title>
+  <meta name="description" content="Vanshaj Singh Bhadauria: B.Tech CSE '26, passionate about data engineering, analytics and data science. A portfolio in four chapters." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/cinematic/cinematic.css?v=1" />
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-bars"><i></i><i></i></div>
+    <div class="intro-lines">
+      <span class="l1">Vanshaj Singh Bhadauria · B.Tech CSE · Class of 2026</span>
+      <span class="l2">presents</span>
+      <span class="l3">A story about data</span>
+    </div>
+    <button type="button" class="intro-skip" id="introSkip">Skip intro ▸</button>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top" id="top">
+    <a href="#opening" class="logo" aria-label="Back to the opening">V·S·B</a>
+    <nav class="chapters" aria-label="Chapters">
+      <a href="#story"><span>01</span> Story<i></i></a>
+      <a href="#work"><span>02</span> Work<i></i></a>
+      <a href="#journey"><span>03</span> Journey<i></i></a>
+      <a href="#next"><span>04</span> Next<i></i></a>
+    </nav>
+  </header>
+
+  <div class="hud" aria-hidden="true">
+    <span class="rec"><i></i>REC</span>
+    <span id="hudChapter">Opening</span>
+    <span class="tc" id="tc">00:00:00:00</span>
+  </div>
+
+  <main>
+    <!-- OPENING -->
+    <section class="opening" id="opening">
+      <div class="op-photo"><img id="opPhoto" alt="Portrait of Vanshaj Singh Bhadauria" /></div>
+      <div class="op-shade"></div>
+      <div class="op-copy">
+        <span class="kicker">Chapter 00 · From raw data to decisions</span>
+        <h1><span class="h-first">Vanshaj</span><span class="h-last">Singh Bhadauria</span></h1>
+        <p>A computer science graduate from JUET (2026), passionate about data engineering, analytics and data science. Pipelines on Azure, dashboards in Power BI, models that explain the numbers. This is the story so far.</p>
+        <div class="ctas">
+          <a class="btn gold" href="#story">Begin the story ▸</a>
+          <a class="btn line" href="#next" data-to-resume>Résumé</a>
+        </div>
+      </div>
+      <ol class="op-chapters" id="opChapters"></ol>
+    </section>
+
+    <!-- 01 STORY -->
+    <section class="chapter" id="story" data-label="Chapter 01 · The Story">
+      <header class="card">
+        <span class="card-no">Chapter 01</span>
+        <h2>The Story</h2>
+        <em>Who I am, and why data.</em>
+      </header>
+      <div class="scrub" id="scrub"></div>
+
+      <div class="cast">
+        <h3 class="cast-title"><span>Starring</span>The Cast</h3>
+        <dl class="credits" id="credits"></dl>
+      </div>
+    </section>
+
+    <!-- 02 WORK -->
+    <section class="chapter" id="work" data-label="Chapter 02 · The Work">
+      <header class="card">
+        <span class="card-no">Chapter 02</span>
+        <h2>The Work</h2>
+        <em>Pipelines, dashboards, models.</em>
+      </header>
+      <div class="scenes" id="scenes"></div>
+      <h3 class="also-title">Also showing</h3>
+      <div class="also" id="also"></div>
+    </section>
+
+    <!-- 03 JOURNEY -->
+    <section class="chapter" id="journey" data-label="Chapter 03 · The Journey">
+      <header class="card">
+        <span class="card-no">Chapter 03</span>
+        <h2>The Journey</h2>
+        <em>Lectures, late nights and an internship.</em>
+      </header>
+      <div class="feature" id="feature"></div>
+      <div class="strip-head">
+        <h3>The reel</h3>
+        <div class="strip-btns">
+          <button type="button" id="stripPrev" aria-label="Previous frames">◂</button>
+          <button type="button" id="stripNext" aria-label="Next frames">▸</button>
+        </div>
+      </div>
+      <div class="strip" id="strip" tabindex="0" aria-label="Timeline, scroll sideways"></div>
+    </section>
+
+    <!-- 04 NEXT -->
+    <section class="chapter" id="next" data-label="Chapter 04 · What's Next">
+      <header class="card">
+        <span class="card-no">Chapter 04</span>
+        <h2>To be continued</h2>
+        <em>The next chapter could be with your team.</em>
+      </header>
+
+      <div class="showing">
+        <a class="poster" id="poster" target="_blank" rel="noopener" aria-label="Open the résumé PDF">
+          <span class="bulbs" aria-hidden="true"></span>
+          <img id="posterImg" alt="Preview of the résumé" loading="lazy" />
+        </a>
+        <div class="showing-copy" id="showing"></div>
+      </div>
+
+      <div class="contact">
+        <div class="contact-copy">
+          <h3>Send a message</h3>
+          <p>Hiring for a data role, or want to talk about a project? Leave a note, or find me on LinkedIn.</p>
+          <div class="contact-links" id="contactLinks"></div>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <label>Your name<input name="name" autocomplete="name" required /></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required /></label>
+          <label>Message<textarea name="message" rows="4" required></textarea></label>
+          <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-row"><button type="submit" class="btn gold">Send ▸</button><p class="status" id="formStatus" role="status"></p></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- END CREDITS -->
+    <footer class="end">
+      <span>Directed, written &amp; built by</span>
+      <b>Vanshaj Singh Bhadauria</b>
+      <span>Filmed on location in India · <span id="year"></span></span>
+      <a href="#opening" class="btn line">Back to the opening ▲</a>
+    </footer>
+  </main>
+
+  <script src="/js/data.js?v=2"></script>
+  <script src="/js/variants.js?v=1"></script>
+  <script src="/cinematic/cinematic.js?v=1"></script>
+</body>
+</html>

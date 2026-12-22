@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VanshajOS · Vanshaj Singh Bhadauria</title>
+  <meta name="description" content="Vanshaj Singh Bhadauria's portfolio as a tiny operating system: projects, skills, résumé and a working terminal." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1D3A8A" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/os/os.css?v=1" />
+</head>
+<body>
+  <div id="boot" class="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-logo"><span class="boot-mark"></span>VanshajOS</div>
+      <div class="boot-bar"><i></i></div>
+      <pre class="boot-log"></pre>
+      <span class="boot-skip">Press any key to skip</span>
+    </div>
+  </div>
+
+  <header class="menubar">
+    <button type="button" class="mb-logo" data-open="about"><span class="mb-mark" aria-hidden="true"></span>VanshajOS</button>
+    <nav class="mb-menu" aria-label="Apps">
+      <button type="button" data-open="about">About</button>
+      <button type="button" data-open="projects">Projects</button>
+      <button type="button" data-open="skills">Skills</button>
+      <button type="button" data-open="journey">Journey</button>
+      <button type="button" data-open="resume">Résumé</button>
+      <button type="button" data-open="terminal">Terminal</button>
+      <button type="button" data-open="contact">Contact</button>
+    </nav>
+    <div class="mb-right">
+      <span class="mb-status"><i aria-hidden="true"></i>Open to data roles</span>
+      <time id="clock" class="mb-clock"></time>
+    </div>
+  </header>
+
+  <main class="desktop" id="desktop">
+    <h1 class="sr-only">Vanshaj Singh Bhadauria: portfolio</h1>
+    <nav class="icons" id="icons" aria-label="Desktop"></nav>
+
+    <aside class="widgets" aria-label="Widgets">
+      <div class="sticky" id="sticky">
+        <b>Note to recruiters</b>
+        <p>Short on time? Open <button type="button" class="linkish" data-open="resume">resume.pdf</button>, or type <code>hire</code> in the <button type="button" class="linkish" data-open="terminal">Terminal</button>.</p>
+        <p class="sticky-small">Every folder in ~/projects is a real repo on GitHub.</p>
+      </div>
+      <div class="widget pipe" aria-label="Pipeline status">
+        <div class="widget-head"><span>pipeline.status</span><span class="pipe-live"><i></i>running</span></div>
+        <ol class="pipe-stages">
+          <li>Raw</li><li class="b">Bronze</li><li class="s">Silver</li><li class="g">Gold</li>
+        </ol>
+        <div class="pipe-foot"><span id="pipeCount">0</span> records processed</div>
+      </div>
+    </aside>
+
+    <p class="mobile-hint">Tap an app to open it</p>
+    <div id="windows" class="windows"></div>
+  </main>
+
+  <nav class="dock" id="dock" aria-label="Dock"></nav>
+
+  <script src="/js/data.js?v=2"></script>
+  <script src="/js/variants.js?v=1"></script>
+  <script src="/js/features.js?v=2"></script>
+  <script src="/os/os.js?v=1"></script>
+</body>
+</html>

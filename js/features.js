@@ -596,6 +596,9 @@
     });
   }
 
+  // Shared with the alternate designs (/os terminal uses it)
+  window.portfolioSQL = { execute, highlight, SqlError };
+
   /* ================= Boot ================= */
   const safe = (fn) => { try { fn(); } catch (e) { console.error(e); } };
   [sqlConsole, galaxy, decodeHeadings, recruiterView].forEach(safe);

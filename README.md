@@ -34,3 +34,17 @@ Or connect this GitHub repo in the Vercel dashboard so every `git push` redeploy
 - **30-second view:** floating button that opens a one-screen recruiter summary with a 30-second timer.
 
 All of them respect "reduce motion" settings.
+
+## Alternate designs (for comparison)
+
+Three extra designs read the same `js/data.js`, so editing content there updates every version:
+
+| URL | Design | Files |
+| --- | --- | --- |
+| `/os` | Portfolio OS: draggable windows, dock, project Finder, a terminal that runs the SQL engine | `os/` |
+| `/glass` | Spatial Glass: frosted panels over a blurred photo, 3D tilt | `glass/` |
+| `/cinematic` | Cinematic: title sequence, chapters, scroll-lit story, film-strip timeline | `cinematic/` |
+| `/compare` | All four side by side | `compare/` |
+
+`js/variants.js` holds the shared helpers (asset paths, contact form, the "Designs" switcher). These pages are marked `noindex`. To retire a design, delete its folder.
+
