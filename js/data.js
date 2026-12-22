@@ -11,7 +11,7 @@ window.PORTFOLIO = {
     "I turn raw, messy data into pipelines, dashboards and models that answer real questions.",
   location: "India",
   github: "Vanshajsingh2203",
-  avatar: "https://avatars.githubusercontent.com/u/132459439?v=4",
+  avatar: "assets/vanshaj.webp",
 
   // ---- Contact ----
   // Public email shown on the site (leave "" to hide it).
@@ -21,17 +21,17 @@ window.PORTFOLIO = {
   formspreeId: "",
   resume: "assets/Vanshaj_Singh_Resume.pdf",
   resumePreview: "assets/resume-preview.png",
-  resumeUpdated: "Oct 2026",
+  resumeUpdated: "Dec 2026",
 
   about: [
     "I'm a <b>B.Tech Computer Science & Engineering</b> graduate (2026) from <b>Jaypee University of Engineering and Technology</b>, with a deep interest in everything data: how it moves, how it's cleaned, and what it can reveal.",
-    "I've built an end-to-end <b>Azure data pipeline</b> (Data Factory → Databricks → Synapse), interactive <b>Power BI</b> dashboards, and machine-learning / deep-learning models for churn prediction, sentiment analysis and DeepFake detection. I also enjoy the backend side, building APIs with <b>FastAPI</b> and <b>Django</b>, and I'm currently exploring <b>LLMs, RAG and LangChain</b>.",
+    "I've built an end-to-end <b>Azure data pipeline</b> (Data Factory → Databricks → Synapse), interactive <b>Power BI</b> dashboards, and machine-learning / deep-learning models for churn prediction, sentiment analysis and DeepFake detection. As an <b>IT Intern at Minda Corporation</b> I built a Flask + MySQL application with role-based access control, and I enjoy backend work with <b>FastAPI</b> and <b>PostgreSQL</b>. Lately I've been building with <b>Google Gemini, LangChain and RAG</b>.",
     "I'm looking for opportunities in <b>Data Engineering, Data Analytics and Data Science</b> where I can learn fast and ship things that matter."
   ],
 
   stats: [
     { value: 2026, suffix: "", label: "B.Tech CSE graduate" },
-    { value: 9, suffix: "", label: "Featured projects", id: "stat-projects" },
+    { value: 10, suffix: "", label: "Featured projects", id: "stat-projects" },
     { value: 17, suffix: "", label: "Public repositories", id: "stat-repos" },
     { value: 6, suffix: "+", label: "Tech domains" }
   ],
@@ -39,21 +39,21 @@ window.PORTFOLIO = {
   skills: [
     { icon: "🛠️", title: "Data Engineering", items: ["Azure Data Factory", "Azure Databricks", "PySpark", "Azure Synapse", "Data Lake (ADLS)", "ETL / ELT Pipelines", "MongoDB"] },
     { icon: "📊", title: "Data Analytics", items: ["Power BI", "Power Query", "DAX", "Excel", "Pandas", "NumPy", "Data Visualization"] },
-    { icon: "🧠", title: "Data Science & ML", items: ["Scikit-learn", "TensorFlow / Keras", "PyTorch", "ANN / CNN / RNN", "NLP", "Model Evaluation"] },
-    { icon: "🤖", title: "GenAI", items: ["LLMs", "RAG", "LangChain", "LangGraph", "Prompt Engineering"] },
+    { icon: "🧠", title: "Data Science & ML", items: ["Scikit-learn", "TensorFlow / Keras", "PyTorch", "OpenCV", "ANN / CNN / RNN", "NLP", "Model Evaluation"] },
+    { icon: "🤖", title: "GenAI", items: ["Google Gemini", "LangChain", "RAG", "LLMs", "LangGraph", "Prompt Engineering"] },
     { icon: "💻", title: "Languages", items: ["Python", "SQL", "JavaScript", "HTML / CSS"] },
-    { icon: "⚙️", title: "Backend & Tools", items: ["FastAPI", "Django", "Flask", "Streamlit", "Docker", "Redis", "Git & GitHub", "Jupyter"] }
+    { icon: "⚙️", title: "Backend & Tools", items: ["FastAPI", "Flask", "Django", "PostgreSQL", "MySQL", "SQLite", "Streamlit", "Docker", "Redis", "Git & GitHub", "Jupyter"] }
   ],
 
   // Featured projects (category: data | analytics | ml | web)
   projects: [
     {
-      title: "E-commerce Azure Data Pipeline",
+      title: "End-to-End Data Pipeline for Sales Analytics",
       repo: "BigDataProject",
       category: "data",
       emoji: "🏗️",
-      desc: "End-to-end big-data pipeline on the Olist Brazilian e-commerce dataset: ingestion with Azure Data Factory (parameterised ForEach copies), PySpark transformations in Databricks, storage in ADLS and serving through Azure Synapse (CETAS) for analytics.",
-      tags: ["Azure Data Factory", "Databricks", "PySpark", "Synapse", "SQL"]
+      desc: "Three-tier Medallion architecture (Bronze → Silver → Gold) on Azure Data Lake Storage Gen2. Azure Data Factory ETL/ELT converts raw CSV/JSON into columnar Parquet, and a serverless Gold layer of SQL views (OPENROWSET) in Azure Synapse lets BI tools query insights without a physical database. Built on the Olist e-commerce dataset.",
+      tags: ["Azure Data Factory", "ADLS Gen2", "Synapse", "Databricks", "Parquet"]
     },
     {
       title: "Data Jobs Dashboard",
@@ -64,12 +64,20 @@ window.PORTFOLIO = {
       tags: ["Power BI", "Power Query", "DAX", "ETL"]
     },
     {
-      title: "AI-Powered Customer Support",
+      title: "AI-Powered Customer Support & Ticketing",
       repo: "AI-Powered-customer-support",
       category: "ml",
       emoji: "🤖",
-      desc: "Ticket-resolution platform where customers register, log in and raise tickets. FastAPI + database backend with a JS frontend, being extended with LLMs, RAG, LangChain and LangGraph to classify tickets and draft responses.",
-      tags: ["FastAPI", "LLM", "RAG", "LangChain", "JavaScript"]
+      desc: "Support platform with role-based access for customers, agents and admins. FastAPI + PostgreSQL REST APIs handle tickets, auth, automatic agent assignment and notifications, while Google Gemini and LangChain classify tickets, analyse sentiment and summarise, with RAG over knowledge-base documents for context-aware replies.",
+      tags: ["FastAPI", "PostgreSQL", "Gemini", "LangChain", "RAG"]
+    },
+    {
+      title: "Smart Attendance System",
+      repo: "Smart-Attendance-System",
+      category: "ml",
+      emoji: "🧑‍🎓",
+      desc: "Real-time face-recognition attendance using OpenCV and Haar Cascade classifiers, with grayscale normalisation and preprocessing for varied lighting. An automated pipeline from image capture to SQLite cut attendance processing time by over 80%.",
+      tags: ["OpenCV", "Computer Vision", "Python", "SQLite"]
     },
     {
       title: "DeepFake Detection",
@@ -128,7 +136,8 @@ window.PORTFOLIO = {
     { date: "2022", title: "Started B.Tech in Computer Science & Engineering", place: "Jaypee University of Engineering and Technology", text: "Built strong foundations in programming, data structures, DBMS, operating systems and networks." },
     { date: "Phase 1", title: "Into Data Science & Machine Learning", place: "Self-driven projects", text: "Learned Python's data stack and built ML models: forest-fire regression, churn prediction with ANNs and RNN-based sentiment analysis." },
     { date: "Phase 2", title: "Deep Learning & Analytics", place: "Projects", text: "DeepFake detection with PyTorch CNNs, and an interactive Power BI dashboard for the data jobs market." },
-    { date: "Phase 3", title: "Data Engineering on Azure & Backend", place: "Projects", text: "End-to-end e-commerce pipeline with Data Factory, Databricks and Synapse; REST APIs with FastAPI." },
+    { date: "Jun – Jul 2025", title: "IT Intern", place: "Minda Corporation", text: "Built a full-stack Flask + MySQL app that centralised application metadata and API logs (about 60% faster lookups), with role-based access control and audit-trail logging." },
+    { date: "Phase 3", title: "Data Engineering on Azure & GenAI", place: "Projects", text: "End-to-end Medallion pipeline with Data Factory, ADLS Gen2 and Synapse; an AI-powered support platform with FastAPI, Gemini, LangChain and RAG." },
     { date: "2026", title: "Graduated: B.Tech CSE", place: "Jaypee University of Engineering and Technology", text: "Now building with LLMs & RAG and looking for roles in Data Engineering, Analytics and Data Science." }
   ]
 };

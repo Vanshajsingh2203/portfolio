@@ -35,7 +35,6 @@
     $("#heroSocial").innerHTML = socials();
     $("#footerSocial").innerHTML = socials();
     $("#year").textContent = new Date().getFullYear();
-    $("#avatar").src = D.avatar;
 
     const resumeBtn = $("#resumeBtn");
     if (D.resume) {
