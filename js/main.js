@@ -63,9 +63,6 @@
     $("#marquee").innerHTML = row + row;
 
     $("#aboutText").innerHTML = D.about.map((p) => `<p>${p}</p>`).join("");
-    $("#stats").innerHTML = D.stats.map((s) => `
-      <div class="stat reveal"><div class="stat-num"><span class="grad count" ${s.id ? `id="${s.id}"` : ""} data-to="${s.value}">0</span>${s.suffix}</div>
-      <div class="stat-label">${esc(s.label)}</div></div>`).join("");
 
     $("#skillsGrid").innerHTML = D.skills.map((s) => `
       <article class="glass skill-card reveal">
@@ -241,25 +238,11 @@
         el.style.transitionDelay = Math.min(siblings.indexOf(el), 6) * 80 + "ms";
         el.classList.add("in");
         io.unobserve(el);
-        $$(".count", el).forEach(countUp);
       });
     }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     $$(".reveal").forEach((el) => io.observe(el));
   }
 
-  function countUp(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = 1;
-    const to = +el.dataset.to;
-    if (reduceMotion || !to) { el.textContent = to; return; }
-    const start = performance.now(), dur = 1600, from = to > 1000 ? to - 40 : 0;
-    const step = (t) => {
-      const k = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(from + (to - from) * e);
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
 
   /* ---------- Nav, theme ---------- */
   function navTheme() {
@@ -347,8 +330,6 @@
       return;
     }
 
-    const statRepos = $("#stat-repos");
-    if (statRepos) { statRepos.dataset.to = repos.length; if (statRepos.dataset.done) statRepos.textContent = repos.length; }
 
     // Enrich featured cards with stars + language
     const byName = Object.fromEntries(repos.map((r) => [r.name.toLowerCase(), r]));

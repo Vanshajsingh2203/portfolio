@@ -12,7 +12,7 @@ Everything personal is in [`js/data.js`](js/data.js):
 | `formspreeId` | Free form backend. Create a form at https://formspree.io and paste its ID |
 | `resume` | Put your PDF at `assets/resume.pdf` and set this to `"assets/resume.pdf"` |
 | `projects` | Featured project cards (`category`: `data`, `analytics`, `ml` or `web`; optional `demo` URL) |
-| `skills`, `about`, `timeline`, `stats` | The matching sections |
+| `skills`, `about`, `timeline`, `experience`, `education` | The matching sections |
 
 The "All public repositories" list, language breakdown and repo count load live from the GitHub API.
 

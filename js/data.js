@@ -29,12 +29,6 @@ window.PORTFOLIO = {
     "I'm looking for opportunities in <b>Data Engineering, Data Analytics and Data Science</b> where I can learn fast and ship things that matter."
   ],
 
-  stats: [
-    { value: 2026, suffix: "", label: "B.Tech CSE graduate" },
-    { value: 10, suffix: "", label: "Featured projects", id: "stat-projects" },
-    { value: 17, suffix: "", label: "Public repositories", id: "stat-repos" },
-    { value: 6, suffix: "+", label: "Tech domains" }
-  ],
 
   skills: [
     { icon: "🛠️", title: "Data Engineering", items: ["Azure Data Factory", "Azure Databricks", "PySpark", "Azure Synapse", "Data Lake (ADLS)", "ETL / ELT Pipelines", "MongoDB"] },
